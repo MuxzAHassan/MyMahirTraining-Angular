@@ -1,0 +1,22 @@
+.example-card {
+  max-width: 400px;
+  margin: 0.5em;
+  background-color: azure;
+}
+
+.example-card-dark {
+  max-width: 400px;
+  margin: 0.5em;
+  background-color: darkcyan;
+}
+
+.example-card-footer {
+  padding: 16px;
+}
+.padding {
+    padding: 1em;
+}
+.container{
+    display: flex;
+    flex-direction: row;
+}

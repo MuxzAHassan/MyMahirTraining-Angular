@@ -1,0 +1,53 @@
+<app-toolbar></app-toolbar>
+<div class="card-container">
+
+    <mat-card appearance="outlined">
+        <mat-card-header>
+            <mat-card-title>Add New Student</mat-card-title>
+        </mat-card-header>
+        <mat-card-content style="margin-top: 1em;">
+            <form [formGroup]="studentForm"(ngSubmit)="onSubmit()">
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Student Name: </mat-label>
+                    <input matInput formControlName="name" placeholder="Isi nama pls">
+                    @if(studentForm.get('name')?.hasError('required')){
+                        <mat-error>
+                            Student name is required
+                        </mat-error>
+                    }
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Student Number: </mat-label>
+                    <input matInput formControlName="student_number" placeholder="Isi student no pls">
+                    @if(studentForm.get('student_number')?.hasError('required')){
+                        <mat-error>
+                            Student number is required
+                        </mat-error>
+                    }
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Email: </mat-label>
+                    <input matInput formControlName="email" placeholder="Nak email">
+                    @if(studentForm.get('email')?.hasError('required') || studentForm.get('email')?.hasError('pattern')){
+                        <mat-error>
+                            Please enter a valid email
+                        </mat-error>
+                    }
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Phone: </mat-label>
+                    <input matInput formControlName="phone" placeholder="nak no phone">
+                    @if(studentForm.get('phone')?.hasError('pattern')){
+                        <mat-error>
+                            Please enter a valid phone number la
+                        </mat-error>
+                    }
+                </mat-form-field>
+                <mat-card-actions align="end">
+                    <button mat-raised-button type="button" routerLink="/students">Cancel</button>
+                    <button mat-raised-button type="submit" color="primary" [disabled]="!studentForm.valid">Submit💀</button>
+                </mat-card-actions>
+            </form>
+        </mat-card-content>
+    </mat-card>
+    </div>

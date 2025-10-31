@@ -1,0 +1,13 @@
+<app-toolbar></app-toolbar>
+<main class="main">
+  <div class="container">
+    <h1>Nama gue {{ myName }}</h1>
+    <input [(ngModel)]="textInput" type="text" placeholder="Isi nama">
+    <button (click)="tukarNama()">cer tekan</button>
+
+    <br/>
+    <button (click)="btnClick()">Trigger Function</button>
+    <br/>
+    <button (click)="btnArray()">Arrays</button>
+  </div>
+</main>

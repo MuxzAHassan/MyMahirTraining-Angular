@@ -1,0 +1,14 @@
+<app-toolbar></app-toolbar>
+<div class="card-container">
+    <mat-card appearance="outlined">
+        <mat-card-header>
+            <mat-card-title>{{student?.name | convert: 'upperCase'}}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+            <p>Student Number: {{student?.student_number}}</p>
+            <p>Email: {{student?.email}}</p>
+            <p>Phone: {{student?.phone}}</p>
+        </mat-card-content>
+    </mat-card>
+    <button mat-button routerLink="/students">Back</button>
+    </div>
